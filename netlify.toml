@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/recipe-import"
+  to = "/.netlify/functions/recipe-import"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/meal/analyze"
+  to = "/.netlify/functions/meal-analyze"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
